@@ -28,7 +28,7 @@
 <body>
 <main>
   <h1>Idle Animator Privacy Policy</h1>
-  <p class="meta">Last updated: October 4, 2026</p>
+  <p class="meta">Last updated: December 22, 2026</p>
 
   <p>Idle Animator is a mobile game made by Mild Beast Games LLC ("we", "us"). This policy explains what information
   the game collects, why, who receives it, and the choices you have. It applies to Idle Animator on iOS and
@@ -36,10 +36,13 @@
 
   <h2>The short version</h2>
   <ul>
-    <li>You do not create an account, and the game never asks for your name, email address or contacts.</li>
+    <li>You can play and buy Fame as a guest. Signing in is optional and turns on Cloud Save, which we
+    recommend: without it, deleting the game can lose your progress and unspent Fame. The game never asks for
+    your name or contacts.</li>
     <li>If you sign up for email updates on our website, we keep your email address to send them. You can
     unsubscribe at any time.</li>
-    <li>Your game progress is saved on your device only.</li>
+    <li>Your game progress is saved on your device. If you sign in, a backup is also kept in the cloud, so
+    you can get it back on a new device.</li>
     <li>We collect statistics about how the game is played, to improve it. You can turn this off in Settings.</li>
     <li>If the game crashes, it sends us a technical report so we can fix the problem.</li>
     <li>Ads are optional: you choose to watch one for a boost. Ads are personalized only if you allow it.</li>
@@ -53,8 +56,10 @@
   Technologies. We use them to understand how the game is played, balance it and find problems. The game
   reports these moments:</p>
   <ul>
-    <li>ranking up and which film you are working on;</li>
-    <li>claiming a mission reward;</li>
+    <li>starting a visit and ending it, including how long it lasted, whether a notification opened it, and which film you were working on;</li>
+    <li>your first steps in the game, such as your first tap, first hire and first premiere;</li>
+    <li>ranking up, finishing a film, and switching films when one is produced again;</li>
+    <li>a mission being offered and a mission reward being claimed;</li>
     <li>unlocking or automating a job;</li>
     <li>unlocking or upgrading a card, and opening a chest (including whether it was bought);</li>
     <li>spending in-game currency on larger actions, with the amount and what it paid for;</li>
@@ -91,14 +96,60 @@
   does not contain your name or contact details. Crash reports are sent whenever the game is running and are
   not affected by the "Share gameplay statistics" setting.</p>
 
+  <h3>Game tuning</h3>
+  <p>Once you agree to this policy, and while "Share gameplay statistics" is on, the game asks Unity Remote
+  Config once each time it starts for its current tuning values, such as how long missions take. The request
+  carries your player identifier and, when available, Unity installation and analytics identifiers.
+  It also carries technical details about your device and the game: the device model,
+  operating system version, processor, graphics hardware, memory and screen size, the device's language
+  setting, the game's version and the store it was installed from, and whether the device appears to be
+  jailbroken or rooted. It carries nothing about how you play.</p>
+
   <h3>Purchases</h3>
   <p>In-app purchases are processed by Apple's App Store or Google Play under their own privacy policies. We
   receive confirmation of what was bought so the game can deliver it. We never receive your card number or
   other payment details.</p>
+  <p>To check that a purchase is genuine before delivering it, the game sends the store's receipt to Unity's
+  cloud services, which keep a record of what was bought: the product, the time and the store's order number,
+  under your player identifier, whether you are a guest or signed in. The record lets the game return purchased
+  Fame if your saved progress is damaged or, once you have signed in, you move to a new device. It is not
+  affected by the "Share gameplay statistics" setting.</p>
+
+  <h3>Accounts and sign-in</h3>
+  <p>You can play as a guest. When the game connects to Unity services, it signs guests in anonymously through
+  Unity Authentication. Unity assigns a randomly generated player identifier, and deleting the game removes
+  the copy stored on the device. Guests can buy Fame. Signing in is
+  optional, and in the game it is called Cloud Save. Signing in links your sign-in to that same identifier,
+  so the same sign-in finds your progress and purchases again after a reinstall or on another device. The
+  game offers these sign-ins:</p>
+  <ul>
+    <li><strong>Unity Player Accounts</strong>, on Unity's own sign-in page, where you use an email address
+    and password, or a Google or Apple account. Unity collects those details under its privacy policy. The
+    game does not receive your password.</li>
+    <li><strong>Sign in with Apple</strong>, on iOS. The game asks Apple for neither your name nor your
+    email address.</li>
+    <li><strong>Game Center</strong>, on iOS. If your device is already signed in to Game Center, the game
+    links it when it starts, without showing a screen. Apple provides a signed proof of who is signed in,
+    which includes an identifier Apple assigns to you for our apps, and Unity checks it. The game does not
+    read your Game Center name or friends.</li>
+  </ul>
+  <p>On a shared device, the Game Center account may belong to someone other than the person playing, and
+  the progress and purchases of a guest there can be recovered by that Game Center account.</p>
+  <p>If you delete the game before signing in, the guest identifier is lost, and the purchases recorded under
+  it cannot be found again; unspent Fame and progress are lost with it. If you sign in with a sign-in that
+  already belongs to another account, the game asks before switching to that account. Switching replaces the
+  progress on the device with that account's cloud backup, and purchases made as a guest on the device stay
+  with the guest identifier: they do not move to the other account.</p>
+  <p>While you are signed in, the game keeps a backup of your progress in Unity Cloud Save, under your
+  account, and replaces it as you play. The backup is a copy of your saved progress; your sound settings
+  and privacy choices are not in it. The previous backup is kept alongside the latest one. The backup is
+  not affected by the "Share gameplay statistics" setting.</p>
 
   <h3>Your saved game and settings</h3>
-  <p>Your progress, sound settings and privacy choices are stored on your device. They are not sent to us.
-  Deleting the game deletes them.</p>
+  <p>Your progress, sound settings and privacy choices are stored on your device. If you are not signed in,
+  they are not sent to us, and deleting the game deletes them, along with any unspent Fame. If you are signed in, a backup of your
+  progress, but not your sound settings or privacy choices, is also stored in the cloud as described above.
+  Deleting the game does not delete that backup.</p>
 
   <h3>Email updates on our website</h3>
   <p>On idleanimator.com you can sign up for emails about the beta and the game's release. If you do, we
@@ -114,9 +165,10 @@
   it and serve its fonts (GitHub and Google) receive your IP address when your browser loads the page.</p>
 
   <h2>What we do not collect</h2>
-  <p>The game does not collect your name, email address, phone number, contacts, photos, precise location,
-  or anything from your microphone or camera. The website collects your email address only if you sign up
-  for email updates.</p>
+  <p>The game does not itself collect your name, phone number, contacts, photos, precise location, or
+  anything from your microphone or camera. If you sign in with Unity Player Accounts, Unity collects the
+  email address and other details you give on its sign-in page. The website collects your email address
+  only if you sign up for email updates.</p>
 
   <h2>Who receives information</h2>
   <div class="table-wrap">
@@ -124,8 +176,11 @@
     <tr><th>Recipient</th><th>What for</th><th>Their policy</th></tr>
     <tr>
       <td>Unity Technologies (Unity Analytics, Unity Cloud Diagnostics, Unity LevelPlay, Unity Ads, Unity
-      In-App Purchasing)</td>
-      <td>Gameplay statistics, crash reports, showing and measuring ads, purchase reporting</td>
+      In-App Purchasing, Unity Authentication, Unity Player Accounts, Unity Cloud Code, Unity Cloud Save,
+      Unity Remote Config)</td>
+      <td>Gameplay statistics, crash reports, showing and measuring ads, purchase reporting, signing you in,
+      as a guest or with an account, checking and recording purchases, keeping your cloud backup, sending the
+      game its tuning values</td>
       <td><a href="https://unity.com/legal/privacy-policy">unity.com/legal/privacy-policy</a></td>
     </tr>
     <tr>
@@ -136,7 +191,7 @@
     </tr>
     <tr>
       <td>Apple (App Store)</td>
-      <td>Processing purchases on iOS</td>
+      <td>Processing purchases on iOS, and Sign in with Apple and Game Center sign-in</td>
       <td><a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></td>
     </tr>
     <tr>
@@ -158,6 +213,12 @@
     <li><strong>Do not sell or share my data</strong>: tell our ad partners not to sell or share your
     information, as provided by US state privacy laws such as the CCPA.</li>
   </ul>
+  <p>You can play, and buy Fame, as a guest and never sign in. To close your account, open Settings
+  in the game and choose Delete Account. This erases the account, its cloud backup and the progress on the
+  device, and asks Unity to erase your gameplay statistics. Purchased Fame cannot be restored once the account
+  is deleted. The record of your purchases is kept, as described under "How long information is kept".
+  <a href="delete-account.html">Delete your account</a> explains each step, and how to ask us to do it if you
+  no longer have the game.</p>
   <p>You can also reset or limit your advertising identifier in your device settings: on iOS under Privacy
   &amp; Security &gt; Tracking, and on Android under Privacy &gt; Ads.</p>
   <p>If you signed up for email updates, use the unsubscribe link in any email to stop them, or contact us
@@ -167,16 +228,21 @@
   <p>Depending on where you live, you may have the right to ask for a copy of the information held about
   you, to have it corrected or deleted, to object to or restrict its use, and to withdraw consent you have
   given. If you live in the European Economic Area or the United Kingdom, you may also complain to your
-  local data protection authority. To make a request, contact us at the address below. Because the game has
-  no accounts, we may need details from your device to find your information.</p>
+  local data protection authority. To make a request, contact us at the address below. A guest's
+  information is tied to a random identifier on the device, so we may need details from your device to find
+  it; for a signed-in account we need to confirm the sign-in.</p>
   <p>Where the law requires a legal basis, we rely on your consent for personalized ads and for email updates, on your agreement to
   this policy and our legitimate interest in improving the game for gameplay statistics, on our legitimate interest in keeping the game working for
   crash reports, and on performing
-  our agreement with you for delivering purchases.</p>
+  our agreement with you for delivering purchases and keeping your account and cloud backup.</p>
 
   <h2>How long information is kept</h2>
   <p>Gameplay statistics, crash reports and advertising records are kept by Unity for as long as needed for the purposes
-  above and in line with Unity's retention practices, then deleted or made anonymous. Information saved on
+  above and in line with Unity's retention practices, then deleted or made anonymous. An account's
+  cloud backup is kept until you delete the account or ask us to delete the backup. The record of your purchases
+  is kept after an account is deleted, so we can answer questions about orders and refunds and make sure a
+  purchase is not credited twice. We keep it for as long as the game is offered, or until you ask us to delete
+  it. Information saved on
   your device stays there until you delete the game. We keep your email address until you unsubscribe or
   ask us to delete it; after that we keep only what is needed to make sure you are not emailed again.</p>
 
@@ -188,6 +254,9 @@
   <p>Idle Animator is not directed at children under 13 (or the higher age your country sets for consenting
   to data processing), and we do not knowingly collect personal information from them. If you believe a child
   has provided personal information through the game or the website, contact us and we will have it deleted.</p>
+
+  <h2>Terms of service</h2>
+  <p>Our <a href="terms.html">Terms of Service</a> cover playing the game, accounts, purchases and your saved progress.</p>
 
   <h2>Changes to this policy</h2>
   <p>We may update this policy as the game changes. The date at the top shows the latest version. If a change

@@ -1,13 +1,12 @@
 "use strict";
 
 // Load plugins
-const autoprefixer = require("gulp-autoprefixer");
+const autoprefixer = require("gulp-autoprefixer").default;
 const browsersync = require("browser-sync").create();
 const cleanCSS = require("gulp-clean-css");
 const del = require("del");
 const gulp = require("gulp");
 const header = require("gulp-header");
-const merge = require("merge-stream");
 const plumber = require("gulp-plumber");
 const rename = require("gulp-rename");
 const sass = require("gulp-sass")(require("sass"));
@@ -50,24 +49,27 @@ function clean() {
 // Bring third party dependencies from node_modules into vendor directory
 function modules() {
   // Bootstrap
-  var bootstrap = gulp.src('./node_modules/bootstrap/dist/**/*')
+  var bootstrap = gulp.src('./node_modules/bootstrap/dist/**/*', { encoding: false })
     .pipe(gulp.dest('./vendor/bootstrap'));
   // Font Awesome CSS
-  var fontAwesomeCSS = gulp.src('./node_modules/@fortawesome/fontawesome-free/css/**/*')
+  var fontAwesomeCSS = gulp.src('./node_modules/@fortawesome/fontawesome-free/css/**/*', { encoding: false })
     .pipe(gulp.dest('./vendor/fontawesome-free/css'));
   // Font Awesome Webfonts
-  var fontAwesomeWebfonts = gulp.src('./node_modules/@fortawesome/fontawesome-free/webfonts/**/*')
+  var fontAwesomeWebfonts = gulp.src('./node_modules/@fortawesome/fontawesome-free/webfonts/**/*', { encoding: false })
     .pipe(gulp.dest('./vendor/fontawesome-free/webfonts'));
   // jQuery Easing
-  var jqueryEasing = gulp.src('./node_modules/jquery.easing/*.js')
+  var jqueryEasing = gulp.src('./node_modules/jquery.easing/*.js', { encoding: false })
     .pipe(gulp.dest('./vendor/jquery-easing'));
   // jQuery
   var jquery = gulp.src([
       './node_modules/jquery/dist/*',
       '!./node_modules/jquery/dist/core.js'
-    ])
+    ], { encoding: false })
     .pipe(gulp.dest('./vendor/jquery'));
-  return merge(bootstrap, fontAwesomeCSS, fontAwesomeWebfonts, jquery, jqueryEasing);
+  // Wait for every copy to finish (merge-stream does not work with gulp 5's streams)
+  return Promise.all([bootstrap, fontAwesomeCSS, fontAwesomeWebfonts, jquery, jqueryEasing].map(
+    (stream) => new Promise((resolve, reject) => stream.on("finish", resolve).on("error", reject))
+  ));
 }
 
 // CSS task
@@ -101,7 +103,7 @@ function js() {
     .src([
       './js/*.js',
       '!./js/*.min.js'
-    ])
+    ], { encoding: false })
     .pipe(uglify())
     .pipe(header(banner, {
       pkg: pkg
